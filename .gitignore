@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# Secrets & environment
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+*secret*
+*.secrets
+
+# ---------------------------------------------------------------------------
+# Confidential data / knowledge base / samples / run outputs
+# (None of this should ever live in this repo. Hard-blocked as defense-in-depth.)
+# ---------------------------------------------------------------------------
+knowledge_base/
+historical_samples/
+visual_historical_samples/
+workspace/
+workspaces/
+workspace_v2/
+auto_refinement/
+Test_Data/
+audit_trails/
+evidence/
+backups/
+*_results.json
+*_status.json
+spawn_*.json
+
+# ---------------------------------------------------------------------------
+# Generated / binary artifacts (never source)
+# ---------------------------------------------------------------------------
+*.docx
+*.pdf
+*.pptx
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.emf
+*.rtf
+*.xml
+*.jsonl
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+
+# ---------------------------------------------------------------------------
+# OS / editor
+# ---------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,41 @@
+---
+description: Principles for auto-refining the authoring platform — prevents repeated architectural mistakes
+alwaysApply: true
+---
+
+# Auto-Refinement Principles
+
+## 1. Skills vs Knowledge Base — Hard Boundary
+
+**Skills** define generic methodology — HOW an agent works regardless of document type.
+**Knowledge Base** stores document-type-specific conventions — WHAT conventions to follow for CSRs, narratives, slide decks, systematic reviews, etc.
+
+When refining the system:
+- If a rule applies to ALL document types (e.g., "be concise", "cross-reference instead of repeating"), it belongs in a **skill**.
+- If a rule applies to a SPECIFIC document type (e.g., "round percentages in CSR narrative", "use ≥5% AE threshold", "safety intro should mention MedDRA version"), it belongs in the **knowledge base profile** for that document type.
+- Skills should NEVER contain domain-specific terminology (SOC, PT, MedDRA, Grade 3-5, Section 12.x) or document-type-specific thresholds. Instead, skills should instruct agents to "follow conventions from the KB profile."
+
+**Test:** If removing the document type from a rule makes it nonsensical, it belongs in KB, not skills.
+
+## 2. Multi-Comparison Pattern Requirement
+
+NEVER make system changes based on a single comparison between one manual output and one system output. Always:
+1. Compare system outputs against manual outputs from **3+ different sponsors/studies**
+2. Classify each observed pattern as **universal** (3+ manuals confirm) or **sponsor-specific**
+3. Only change skills/KB for patterns validated as universal
+4. Document the classification in `evidence/universal_pattern_matrix.md`
+
+## 3. Detailed Examination Required
+
+When comparing system vs manual outputs, examine at an extremely detailed level:
+- Line-by-line structural comparison
+- Percentage format, rounding conventions
+- Section intro patterns, word counts
+- Cross-referencing patterns
+- Data presentation format (inline vs table, threshold choices)
+- Tone, hedging language, clinical interpretation depth
+- What is NOT in the manual (conscious omissions are as informative as inclusions)
+
+## 4. No Overfitting
+
+Every change must work across ALL document types the system supports. If a change helps CSR quality but would harm narrative or slide deck quality, it does not belong in a skill. It may belong in a KB profile.

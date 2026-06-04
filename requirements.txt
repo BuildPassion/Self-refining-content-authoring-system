@@ -1,0 +1,17 @@
+claude-agent-sdk>=0.1.49
+pdfplumber>=0.11.0
+pymupdf>=1.24.0
+python-docx>=1.1.0
+anyio>=4.0.0
+filelock>=3.15.0
+Pillow>=10.0.0
+
+# Visual asset creation
+python-pptx>=1.0.0
+matplotlib>=3.9.0
+plotly>=5.22.0
+kaleido>=0.2.1
+pdf2image>=1.17.0
+cairosvg>=2.7.0
+pptx2png>=2025.1
+python-dotenv>=1.0.0
