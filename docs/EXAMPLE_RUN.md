@@ -2,11 +2,11 @@
 
 > **Disclaimer.** This walkthrough is a faithful, step-by-step record of a real
 > end-to-end run, but **every identifying detail has been replaced with a
-> synthetic placeholder.** All study codes, product names, analyte names, brand
-> color tokens, numeric data values, file names, and organization names below
-> are **fictional and illustrative**. No real client, study, brand, or patient
-> data appears in this document. Performance figures (cost, duration, turn
-> counts, quality scores) are genuine system metrics and contain no confidential
+> synthetic placeholder.** All codes, product names, analyte names, color
+> tokens, numeric data values, file names, and organization names below are
+> **fictional and illustrative**. No real sensitive information or data — of any
+> kind — appears in this document. Performance figures (cost, duration, turn
+> counts, quality scores) are genuine system metrics and contain no sensitive
 > information.
 
 This example shows what the platform actually does on a non-trivial,
@@ -15,7 +15,7 @@ two-part task that exercises the full pipeline:
 - **Task 1** — insert a treatment-emergent adverse event (TEAE) figure into an
   existing clinical document (a Word file).
 - **Task 2** — add a pharmacokinetic (PK) concentration-time slide to an
-  existing branded slide deck.
+  existing styled slide deck.
 
 Both tasks were run as a single project. Total wall-clock time was **~24
 minutes** across two orchestrator runs at a total model cost of **~$5.27**.
@@ -39,7 +39,7 @@ scored both on five weighted criteria and selected the winner.
 | Criterion | Plotting library | Hand-authored vector |
 |-----------|:---------------:|:--------------------:|
 | Data fidelity | 9 | 9 |
-| Brand compliance | 8 | 8 |
+| Style compliance | 8 | 8 |
 | Visual quality | **9** | 7 |
 | Legibility | **9** | 7 |
 | Editability | 8 | 7 |
@@ -52,8 +52,8 @@ two analytes (mean ± SD for both a test and a reference treatment). Every value
 was traceable back to its source table, and the extraction was re-verified by a
 validation script.
 
-### 4. It maintains brand consistency
-Visual outputs used design tokens read from a brand **style profile** (primary
+### 4. It maintains style consistency
+Visual outputs used design tokens read from a **style profile** (primary
 and accent colors, typography, accent bars, footer format) rather than guessed
 styling.
 
@@ -123,7 +123,7 @@ change that followed traces to a documented method.
 ### Phase 3 — Workspace setup & toolchain check
 It created the output directories, verified the required Python libraries were
 importable, and read the relevant **knowledge-base profiles** (a document style
-profile and a brand/visual profile) before producing anything.
+profile and a visual style profile) before producing anything.
 
 ### Phase 4 — Task 1: multi-track figure generation
 
@@ -199,7 +199,7 @@ provenance regulatory work requires.
 ### Phase 7 — Task 2: figure generation
 A generated script produced a dual-panel **semi-logarithmic** concentration-time
 plot (one panel per analyte) with ± SD error bars, distinct markers for test vs.
-reference (colorblind-friendly), and brand color tokens applied from the style
+reference (colorblind-friendly), and color tokens applied from the style
 profile. The code correctly handled log-scale edge cases:
 
 ```python
@@ -209,7 +209,7 @@ test_lo    = np.clip(test_m - test_s, 0.1, None) # clip error bars >= 0
 plot_mask  = t_plot > 0                          # skip pre-dose points
 ```
 
-The figure scored **8.6/10** on the quality rubric (full data fidelity, brand
+The figure scored **8.6/10** on the quality rubric (full data fidelity, style
 compliance, clean dual-panel layout).
 
 ### Phase 8 — Task 2: slide creation & deck assembly
@@ -227,7 +227,7 @@ from generate_deck import (
 ```
 
 The new slide carried a title, a context subtitle, the centered PK figure, a
-"key finding" callout, a source reference, and the standard branded footer.
+"key finding" callout, a source reference, and the standard styled footer.
 
 ### Phase 9 — Quality verification
 - **Document:** confirmed the size increase proving the figure embedded.
@@ -263,7 +263,7 @@ finished the remaining work. **No work was lost.**
 2. **Best-of-N generation** — multiple options scored against defined criteria;
    the best is selected and the rest are fallbacks.
 3. **Provenance** — every value traces to a source location.
-4. **Brand fidelity** — design tokens come from a profile, not guesswork.
+4. **Style fidelity** — design tokens come from a profile, not guesswork.
 5. **Self-verification** — outputs are rendered, inspected, and checked for
    regressions before completion.
 6. **Transparency & resilience** — failures are reported honestly and runs
@@ -271,4 +271,4 @@ finished the remaining work. **No work was lost.**
 
 > Again: all names, codes, products, analytes, colors, and numbers above are
 > **synthetic placeholders** for publication. The real run operated on
-> confidential client material that is **not** part of this repository.
+> confidential, sensitive information that is **not** part of this repository.

@@ -31,7 +31,7 @@ the "intelligence" lives in three places:
    document that tells an agent *how* to perform one job (orchestrate, analyze a
    source, author a section, generate a figure, review quality, learn from
    feedback, etc.). These are intentionally **document-type-agnostic**: they
-   describe method, never client- or study-specific rules.
+   describe method, never anything tied to specific sensitive data.
 2. **Tools (`tools/*.py`)** — deterministic Python the agents call when a task
    must be exact and repeatable (parse a PDF, render slides to PNG, embed a
    figure into a Word doc, verify arithmetic, spawn sub-agents).
@@ -99,7 +99,7 @@ repo.
 - **Data extraction with provenance.** It locates data inside large source
   documents, extracts it, and keeps a traceable link back to the source
   location, so every number in an output can be traced to its origin.
-- **Brand / style fidelity.** Visual outputs apply design tokens (colors,
+- **Style fidelity.** Visual outputs apply design tokens (colors,
   fonts, layout rules) read from a style profile rather than guessed.
 - **Self-verification.** Outputs are rendered and inspected (e.g., slides → PNG)
   and checked for regressions before the run is declared complete.
@@ -126,8 +126,8 @@ A hard boundary governs *where* a learned rule goes (see
 - **Specific to one document type** → it belongs in a **knowledge-base
   profile**, never in a skill.
 
-This is why the skills in this repo stay generic and contain no client-,
-study-, or document-type-specific thresholds.
+This is why the skills in this repo stay generic and contain no
+dataset- or document-type-specific thresholds.
 
 ---
 
@@ -200,7 +200,7 @@ and prints a per-run cost summary.
 
 ## What is intentionally *not* in this repository
 
-This system is normally used with **highly confidential client material**. To
+This system is normally used with **highly sensitive, confidential information**. To
 make it safe to publish, this repository was built with an **allowlist**: only
 the files listed above were copied into a clean, separate tree. The following
 components exist in the full working system but are **deliberately excluded**.
@@ -210,14 +210,14 @@ runtime — clone this repo and supply your own.
 | Excluded component | What it is | Why it is excluded |
 |---|---|---|
 | **`.env`** | Real Bedrock/AWS credentials | Live secrets — never publish. Use `.env.example`. |
-| **`knowledge_base/`** | Document-type **profiles**, **conventions**, learned **corrections**, **style/visual profiles**, and reference **samples** | Contains client- and study-specific conventions and style tokens. Code expects a local `knowledge_base/` at runtime. |
-| **`historical_samples/`, `visual_historical_samples/`** | Corpora of reference/manual documents and decks used as quality benchmarks | Confidential client deliverables. |
+| **`knowledge_base/`** | Document-type **profiles**, **conventions**, learned **corrections**, **style/visual profiles**, and reference **samples** | Contains sensitive, dataset-specific conventions and style tokens. Code expects a local `knowledge_base/` at runtime. |
+| **`historical_samples/`, `visual_historical_samples/`** | Corpora of reference/manual documents and decks used as quality benchmarks | Confidential, sensitive deliverables. |
 | **`workspace/`, `workspaces/`, `workspace_v2/`** | Per-run working dirs: intermediate artifacts, **agent-generated scripts**, generated `.docx`/`.pptx`/`.png`, audit trails, sub-agent signals | Run outputs derived from confidential inputs; regenerated on every run. |
-| **`auto_refinement/`** | The refinement evidence base: manual-vs-system comparisons, the universal-pattern matrix, `version_log.jsonl`, `test_cases.jsonl`, skill backups, status/learnings | Contains references to specific sponsors, studies, and outputs. |
-| **`tests/`** | Test suite | Some tests reference confidential client fixture filenames. |
+| **`auto_refinement/`** | The refinement evidence base: manual-vs-system comparisons, the universal-pattern matrix, `version_log.jsonl`, `test_cases.jsonl`, skill backups, status/learnings | Contains references to specific sensitive datasets and outputs. |
+| **`tests/`** | Test suite | Some tests reference confidential, sensitive fixture filenames. |
 | **`demo_run.py`** | A demo harness | Hard-codes paths to specific test-data documents. |
 | **Generated binaries** | ~900 `.png`, plus `.pptx`, `.pdf`, `.docx`, `.svg`, `.rtf` | Generated assets / source documents; not source code. |
-| **Project docs / decks / briefs** | Internal implementation plans, presentation decks, handover briefs | Internal and may contain client specifics. |
+| **Project docs / decks / briefs** | Internal implementation plans, presentation decks, handover briefs | Internal and may contain sensitive specifics. |
 
 In short: **everything that is data, a secret, a sample, a test fixture, a run
 output, or a generated document is absent.** What remains is the engine
